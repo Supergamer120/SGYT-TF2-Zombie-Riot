@@ -58,7 +58,7 @@ static const char g_MeleeMissSounds[][] = {
 	")weapons/cbar_miss1.wav",
 };
 
-void CombineOverlord_OnMapStart_NPC()
+void DwellerCombineOverlord_OnMapStart_NPC()
 {
 	for (int i = 0; i < (sizeof(g_DeathSounds));	   i++) { PrecacheSound(g_DeathSounds[i]);	   }
 	for (int i = 0; i < (sizeof(g_HurtSounds));		i++) { PrecacheSound(g_HurtSounds[i]);		}
@@ -73,8 +73,8 @@ void CombineOverlord_OnMapStart_NPC()
 	for (int i = 0; i < (sizeof(g_ChargeSounds));   i++) { PrecacheSound(g_ChargeSounds[i]);   }
 
 	NPCData data;
-	strcopy(data.Name, sizeof(data.Name), "W.F. Overlord");
-	strcopy(data.Plugin, sizeof(data.Plugin), "npc_combine_soldier_overlord");
+	strcopy(data.Name, sizeof(data.Name), "Dweller W.F. Overlord");
+	strcopy(data.Plugin, sizeof(data.Plugin), "npc_dweller_combine_soldier_overlord");
 	strcopy(data.Icon, sizeof(data.Icon), "combine_overlord");
 	data.IconCustom = true;
 	data.Flags = 0;
@@ -85,9 +85,9 @@ void CombineOverlord_OnMapStart_NPC()
 
 static any ClotSummon(int client, float vecPos[3], float vecAng[3], int team)
 {
-	return CombineOverlord(vecPos, vecAng, team);
+	return DwellerCombineOverlord(vecPos, vecAng, team);
 }
-methodmap CombineOverlord < CClotBody
+methodmap DwellerCombineOverlord < CClotBody
 {
 	public void PlayIdleSound() {
 		if(this.m_flNextIdleSound > GetGameTime(this.index))
@@ -167,9 +167,9 @@ methodmap CombineOverlord < CClotBody
 		
 	}
 	
-	public CombineOverlord(float vecPos[3], float vecAng[3], int ally)
+	public DwellerCombineOverlord(float vecPos[3], float vecAng[3], int ally)
 	{
-		CombineOverlord npc = view_as<CombineOverlord>(CClotBody(vecPos, vecAng, COMBINE_CUSTOM_2_MODEL, "1.25", "35000", ally));
+		DwellerCombineOverlord npc = view_as<DwellerCombineOverlord>(CClotBody(vecPos, vecAng, COMBINE_CUSTOM_2_MODEL, "1.25", "35000", ally));
 		SetVariantInt(3);
 		AcceptEntityInput(npc.index, "SetBodyGroup");	
 		i_NpcWeight[npc.index] = 3;
@@ -188,9 +188,9 @@ methodmap CombineOverlord < CClotBody
 		npc.m_iNpcStepVariation = STEPTYPE_COMBINE;
 		
 	
-		func_NPCDeath[npc.index] = CombineOverlord_NPCDeath;
-		func_NPCOnTakeDamage[npc.index] = CombineOverlord_OnTakeDamage;
-		func_NPCThink[npc.index] = CombineOverlord_ClotThink;	
+		func_NPCDeath[npc.index] = DwellerCombineOverlord_NPCDeath;
+		func_NPCOnTakeDamage[npc.index] = DwellerCombineOverlord_OnTakeDamage;
+		func_NPCThink[npc.index] = DwellerCombineOverlord_ClotThink;	
 		
 	//	npc.m_bDissapearOnDeath = true;
 		npc.m_bThisNpcIsABoss = true;
@@ -226,9 +226,9 @@ methodmap CombineOverlord < CClotBody
 }
 
 
-public void CombineOverlord_ClotThink(int iNPC)
+public void DwellerCombineOverlord_ClotThink(int iNPC)
 {
-	CombineOverlord npc = view_as<CombineOverlord>(iNPC);
+	DwellerCombineOverlord npc = view_as<DwellerCombineOverlord>(iNPC);
 	
 	SetVariantInt(3);
 	AcceptEntityInput(iNPC, "SetBodyGroup");
@@ -503,13 +503,13 @@ public void CombineOverlord_ClotThink(int iNPC)
 	npc.PlayIdleAlertSound();
 }
 
-public Action CombineOverlord_OnTakeDamage(int victim, int &attacker, int &inflictor, float &damage, int &damagetype, int &weapon, float damageForce[3], float damagePosition[3], int damagecustom)
+public Action DwellerCombineOverlord_OnTakeDamage(int victim, int &attacker, int &inflictor, float &damage, int &damagetype, int &weapon, float damageForce[3], float damagePosition[3], int damagecustom)
 {
 	//Valid attackers only.
 	if(attacker <= 0)
 		return Plugin_Continue;
 		
-	CombineOverlord npc = view_as<CombineOverlord>(victim);
+	DwellerCombineOverlord npc = view_as<DwellerCombineOverlord>(victim);
 	
 	
 	if (npc.m_flHeadshotCooldown < GetGameTime(npc.index))
@@ -521,9 +521,9 @@ public Action CombineOverlord_OnTakeDamage(int victim, int &attacker, int &infli
 	return Plugin_Changed;
 }
 
-public void CombineOverlord_NPCDeath(int entity)
+public void DwellerCombineOverlord_NPCDeath(int entity)
 {
-	CombineOverlord npc = view_as<CombineOverlord>(entity);
+	DwellerCombineOverlord npc = view_as<DwellerCombineOverlord>(entity);
 	if(!npc.m_bGib)
 	{
 		npc.PlayDeathSound();	
