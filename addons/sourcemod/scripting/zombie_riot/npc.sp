@@ -1070,6 +1070,7 @@ void NPC_ConfigSetup()
 	Diversionistico_Elitus_OnMapStart_NPC();
 	Construction_Raid_Zilius_OnMapStart();
 	ZeinaPrisoner_OnMapStart_NPC();
+	Benarus_OnMapStart_NPC();
 
 
 	//Aperture
@@ -2692,6 +2693,7 @@ Action NpcSpecificOnTakeDamage(int victim, int &attacker, int &inflictor, float 
 #include "npc/construction/enemies/npc_zilius.sp"
 #include "npc/construction/enemies/npc_zeina_prison.sp"
 #include "npc/construction/enemies/npc_zeina_freed.sp"
+#include "npc/construction/enemies/npc_benarus.sp"
 
 //Aperture
 #include "npc/aperture/npc_base_aperture.sp"
