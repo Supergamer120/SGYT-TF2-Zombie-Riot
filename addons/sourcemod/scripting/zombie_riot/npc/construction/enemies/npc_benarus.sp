@@ -128,7 +128,7 @@ methodmap Benarus < CClotBody
 		npc.m_iWearable2 = npc.EquipItem("head", "models/workshop/player/items/engineer/sum22_lawnmaker_style2/sum22_lawnmaker_style2.mdl");
 		SetVariantString("1.0");
 		AcceptEntityInput(npc.m_iWearable2, "SetModelScale");
-		SetEntityRenderColor(npc.m_iWearable3, 197, 175, 145, 255);
+		SetEntityRenderColor(npc.m_iWearable2, 197, 175, 145, 255);
 
 		npc.m_iWearable3 = npc.EquipItem("head", "models/workshop/player/items/engineer/jul13_king_pants/jul13_king_pants.mdl");
 		SetVariantString("1.0");
@@ -136,7 +136,7 @@ methodmap Benarus < CClotBody
 
 		npc.m_iWearable4 = npc.EquipItem("head", "models/workshop/player/items/engineer/hwn2024_nuclear_necessity/hwn2024_nuclear_necessity.mdl");
 		SetVariantString("1.0");
-		AcceptEntityInput(npc.m_iWearable3, "SetModelScale");
+		AcceptEntityInput(npc.m_iWearable4, "SetModelScale");
 		
 		return npc;
 	}
