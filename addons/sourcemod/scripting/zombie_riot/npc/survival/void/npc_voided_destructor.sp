@@ -181,7 +181,7 @@ static void VoidedDestructor_ClotThink(int iNPC)
 				radius = 500.0;
 
 			npc.PlayExplosionSound();
-			spawnRing_Vectors(vecMe, radius, 0.0, 0.0, 100.0, "materials/sprites/laserbeam.vmt", 200, 50, 200, 175, 1, 0.5, 10.0, 0.1, 2, 640.0);
+			spawnRing_Vectors(vecMe, radius, 0.0, 0.0, 100.0, "materials/sprites/laserbeam.vmt", 200, 50, 200, 175, 1, 0.5, 10.0, 0.1, 1, 640.0);
 			Explode_Logic_Custom(25.0, -1, npc.index, -1, vecMe, radius, _, 0.75, true, _, false, _, VoidedDestructor_ExplodePost);
 		}
 	}
