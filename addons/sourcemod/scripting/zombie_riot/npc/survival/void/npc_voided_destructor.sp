@@ -174,14 +174,14 @@ static void VoidedDestructor_ClotThink(int iNPC)
 
 		if(npc.m_flNextMeleeAttack < gameTime)
 		{
-			npc.m_flNextMeleeAttack = gameTime + 5.0;
+			npc.m_flNextMeleeAttack = gameTime + 3.0;
 
 			float radius = 400.0;
 			if(NpcStats_VestanCallToArms(npc.index))
 				radius = 500.0;
 
 			npc.PlayExplosionSound();
-			spawnRing_Vectors(vecMe, radius, 0.0, 0.0, 50.0, "materials/sprites/laserbeam.vmt", 200, 50, 200, 175, 1, 0.5, 6.0, 0.1, 1, 640.0);
+			spawnRing_Vectors(vecMe, radius, 0.0, 0.0, 100.0, "materials/sprites/laserbeam.vmt", 200, 50, 200, 175, 1, 0.5, 10.0, 0.1, 2, 640.0);
 			Explode_Logic_Custom(25.0, -1, npc.index, -1, vecMe, radius, _, 0.75, true, _, false, _, VoidedDestructor_ExplodePost);
 		}
 	}
@@ -195,7 +195,7 @@ static void VoidedDestructor_ClotThink(int iNPC)
 
 static void VoidedDestructor_ExplodePost(int attacker, int victim, float damage, int weapon)
 {
-	Elemental_AddVoidDamage(victim, attacker, 2);
+	Elemental_AddVoidDamage(victim, attacker, 10);
 }
 
 static Action VoidedDestructor_OnTakeDamage(int victim, int &attacker, int &inflictor, float &damage, int &damagetype, int &weapon, float damageForce[3], float damagePosition[3], int damagecustom)
