@@ -128,10 +128,10 @@ methodmap VoidedVanguard < CClotBody
 		SetVariantString("1.15");
 		AcceptEntityInput(npc.m_iWearable3, "SetModelScale");
 
-		SetEntityRenderColor(npc.index, 200, 0, 200, 255);
-	    SetEntityRenderColor(npc.m_iWearable1, 200, 0, 200, 200);
-  		SetEntityRenderColor(npc.m_iWearable2, 200, 0, 200, 255);
-		SetEntityRenderColor(npc.m_iWearable3, 200, 0, 200, 255);
+		SetEntityRenderColor(npc.index, 150, 0, 150, 255);
+	  SetEntityRenderColor(npc.m_iWearable1, 150, 0, 150, 255);
+		SetEntityRenderColor(npc.m_iWearable2, 150, 0, 150, 255);
+		SetEntityRenderColor(npc.m_iWearable3, 150, 0, 150, 255);
 
 		SpeedCache = 0.0;
 
