@@ -199,7 +199,7 @@ methodmap Dweller_Ekas_Piloteer < CClotBody
 		SetEntityRenderColor(npc.m_iWearable2, 100, 100, 255, 255);
 		SetEntityRenderColor(npc.m_iWearable3, 100, 100, 255, 255);
 
-		npc.m_iAttacksTillReload = 15;
+		npc.m_iAttacksTillReload = 10;
 		
 		npc.StartPathing();
 		
@@ -326,7 +326,7 @@ public void Dweller_Ekas_Piloteer_ClotThink(int iNPC)
 		if(npc.m_flTimeUntillSummonRocket && npc.m_flTimeUntillSummonRocket < gameTime)
 		{
 			npc.m_flTimeUntillSummonRocket = 0.0;
-			npc.m_iAttacksTillReload = 15;
+			npc.m_iAttacksTillReload = 10;
 			if(IsValidEnemy(npc.index, npc.m_iTarget))
 			{
 				npc.PlayRocketSound();
@@ -440,7 +440,7 @@ public void Dweller_Ekas_Piloteer_ClotThink(int iNPC)
 					GetVectorAngles(vecDirShooting, vecDirShooting);
 					vecDirShooting[1] = eyePitch[1];
 
-					npc.m_flNextRangedAttack = gameTime + 0.5;
+					npc.m_flNextRangedAttack = gameTime + 0.2;
 					npc.m_iAttacksTillReload--;
 					
 					float x = GetRandomFloat( -0.03, 0.03 );
