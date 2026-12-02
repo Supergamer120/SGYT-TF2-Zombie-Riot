@@ -380,7 +380,7 @@ void VoidedAirbornExplorerSelfDefense(VoidedAirbornExplorer npc, float gameTime,
 					{
 						npc.PlayMeleeBackstabSound(target);
 						damageDealt *= 4.0;
-						Elemental_AddVoidDamage(target, npc.index, 50, true, false);
+						Elemental_AddVoidDamage(target, npc.index, 200, true, false);
 					}
 
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);
