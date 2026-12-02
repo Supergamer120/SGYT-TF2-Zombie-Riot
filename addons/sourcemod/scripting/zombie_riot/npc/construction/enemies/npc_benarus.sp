@@ -263,11 +263,11 @@ void BenarusSelfDefense(Benarus npc, float gameTime, int target, float distance)
 
 					if(IsValidEnemy(npc.index, target))
 					{
-						float damageDealt = 50;
+						float damageDealt = 50.0;
 						if(ShouldNpcDealBonusDamage(target))
 							damageDealt *= 3.0;
 
-						StartBleedingTimer(target, npc.index,10, 5, -1, DMG_TRUEDAMAGE, 0);
+						StartBleedingTimer(target, npc.index,10.0, 5, -1, DMG_TRUEDAMAGE, 0);
 
 						SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_BULLET, -1, _, vecHit);
 					}
