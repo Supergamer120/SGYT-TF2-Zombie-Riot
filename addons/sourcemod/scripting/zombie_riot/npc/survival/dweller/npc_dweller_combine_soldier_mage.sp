@@ -52,6 +52,12 @@ static char g_MeleeMissSounds[][] = {
 	"weapons/cbar_miss1.wav",
 };
 
+static const char g_TeleportSound[][] = {
+	"ambient/water/water_splash1.wav",
+	"ambient/water/water_splash2.wav",
+	"ambient/water/water_splash3.wav",
+};
+
 public void DwellerCombineMage_OnMapStart_NPC()
 {
 	PrecacheSoundArray(g_DeathSounds);
@@ -150,6 +156,10 @@ methodmap DwellerCombineMage < CClotBody
 		EmitSoundToAll(g_MeleeMissSounds[GetRandomInt(0, sizeof(g_MeleeMissSounds) - 1)], this.index, _, NORMAL_ZOMBIE_SOUNDLEVEL, _, NORMAL_ZOMBIE_VOLUME);
 		
 		
+	}
+	public void PlayTeleportSound() 
+	{
+		EmitSoundToAll(g_TeleportSound[GetRandomInt(0, sizeof(g_TeleportSound) - 1)], this.index, NORMAL_ZOMBIE_SOUNDLEVEL, _, NORMAL_ZOMBIE_VOLUME);
 	}
 	
 	public DwellerCombineMage(float vecPos[3], float vecAng[3], int ally)
