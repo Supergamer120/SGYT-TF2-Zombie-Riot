@@ -101,7 +101,7 @@ methodmap VoidedHitman < CClotBody
 	
 	public VoidedHitman(float vecPos[3], float vecAng[3], int ally)
 	{
-		VoidedHitman npc = view_as<VoidedHitman>(CClotBody(vecPos, vecAng, "models/player/spy.mdl", "0.6", "5000", ally));
+		VoidedHitman npc = view_as<VoidedHitman>(CClotBody(vecPos, vecAng, "models/player/spy.mdl", "0.8", "5000", ally));
 		
 		i_NpcWeight[npc.index] = 1;
 		FormatEx(c_HeadPlaceAttachmentGibName[npc.index], sizeof(c_HeadPlaceAttachmentGibName[]), "head");
