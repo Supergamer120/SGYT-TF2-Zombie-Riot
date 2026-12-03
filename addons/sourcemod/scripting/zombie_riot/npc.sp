@@ -2376,7 +2376,7 @@ Action NpcSpecificOnTakeDamage(int victim, int &attacker, int &inflictor, float 
 
 #include "npc/survival/dweller/npc_dweller_combine_soldier_swordsman_ddt.sp"
 #include "npc/survival/dweller/npc_dweller_combine_soldier_mage.sp"
-#include "npc/survival/dweller/npc_dweller_ekas_piloteer.sp"
+#include "npc/survival/dweller/npc_dweller_combine_ekas_piloteer.sp"
 #include "npc/survival/void/npc_voided_vanguard.sp"
 #include "npc/survival/void/npc_voided_tanker.sp"
 #include "npc/survival/void/npc_voided_rana.sp"
