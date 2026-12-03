@@ -52,7 +52,7 @@ static char g_MeleeMissSounds[][] = {
 	"weapons/cbar_miss1.wav",
 };
 
-static const char g_TeleportSound[][] = {
+static char g_TeleportSound[][] = {
 	"ambient/water/water_splash1.wav",
 	"ambient/water/water_splash2.wav",
 	"ambient/water/water_splash3.wav",
@@ -70,6 +70,7 @@ public void DwellerCombineMage_OnMapStart_NPC()
 	PrecacheSoundArray(g_RangedAttackSounds);
 	PrecacheSoundArray(g_RangedReloadSound);
 	PrecacheSoundArray(g_RangedAttackSoundsSecondary);
+	PrecacheSoundArray(g_TeleportSound);
 
 	NPCData data;
 	strcopy(data.Name, sizeof(data.Name), "Dweller W.F. Mage");
