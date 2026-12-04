@@ -268,7 +268,7 @@ void VoidedKhazaanSelfDefense(VoidedKhazaan npc, float gameTime, int target, flo
 				if(IsValidEnemy(npc.index, target))
 				{
 					float damageDealt = 25.0;
-					if(npc.m_iOverlordComboAttack >= 3)
+					if(npc.m_iOverlordComboAttack >= 2)
 					{
 						damageDealt *= 2.0;
 						Custom_Knockback(npc.index, target, 550.0, true, true); 
@@ -291,7 +291,7 @@ void VoidedKhazaanSelfDefense(VoidedKhazaan npc, float gameTime, int target, flo
 					npc.PlayMeleeHitSound();
 				} 
 			}
-			if(npc.m_iOverlordComboAttack >= 3)
+			if(npc.m_iOverlordComboAttack >= 2)
 			{
 				npc.m_iOverlordComboAttack = 0;
 			}
@@ -312,7 +312,7 @@ void VoidedKhazaanSelfDefense(VoidedKhazaan npc, float gameTime, int target, flo
 				npc.m_iTarget = Enemy_I_See;
 				npc.PlayMeleeSound();
 				npc.m_iOverlordComboAttack++;
-				if(npc.m_iOverlordComboAttack >= 3)
+				if(npc.m_iOverlordComboAttack >= 2)
 				{
 					npc.AddGesture("ACT_MP_ATTACK_STAND_MELEE_SECONDARY");
 				}
