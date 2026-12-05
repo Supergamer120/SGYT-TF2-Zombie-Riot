@@ -268,7 +268,7 @@ void VoidedKhazaanSelfDefense(VoidedKhazaan npc, float gameTime, int target, flo
 				if(IsValidEnemy(npc.index, target))
 				{
 					float damageDealt = 25.0;
-					npc.m_fl_Hurtie += 2.0;
+					npc.m_fl_Hurtie += 1.0;
 					if(npc.m_iOverlordComboAttack >= 2)
 					{
 						damageDealt *= 2.0;
