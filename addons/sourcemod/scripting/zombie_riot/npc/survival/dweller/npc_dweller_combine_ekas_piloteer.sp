@@ -196,8 +196,8 @@ methodmap Dweller_Ekas_Piloteer < CClotBody
 		AcceptEntityInput(npc.m_iWearable3, "SetModelScale");
 
 		SetEntityRenderColor(npc.index, 100, 100, 255, 255);
-		SetEntityRenderColor(npc.m_iWearable2, 100, 100, 255, 255);
-		SetEntityRenderColor(npc.m_iWearable3, 100, 100, 255, 255);
+		SetEntityRenderColor(npc.m_iWearable2, 55, 100, 225, 255);
+		SetEntityRenderColor(npc.m_iWearable3, 25, 25, 255, 255);
 
 		npc.m_iAttacksTillReload = 10;
 		
