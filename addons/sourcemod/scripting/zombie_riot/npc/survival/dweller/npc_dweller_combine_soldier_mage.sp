@@ -199,7 +199,7 @@ methodmap DwellerCombineMage < CClotBody
 		npc.m_iWearable2 = npc.EquipItem("partyhat", "models/player/items/all_class/trn_wiz_hat_spy.mdl");
 		SetVariantString("1.25");
 		AcceptEntityInput(npc.m_iWearable2, "SetModelScale");
-		SetEntityRenderColor(npc.m_iWearable2, 100, 100, 255, 255);
+		SetEntityRenderColor(npc.m_iWearable2, 0, 0, 255, 255);
 		
 		return npc;
 	}
