@@ -148,12 +148,11 @@ methodmap VoidedHitman < CClotBody
 		SetEntProp(npc.m_iWearable5, Prop_Send, "m_nSkin", skin);
 
 
-		SetEntityRenderColor(npc.index, 100, 0, 100, 255);
-		SetEntityRenderColor(npc.m_iWearable1, 200, 0, 200, 255);
-		SetEntityRenderColor(npc.m_iWearable2, 200, 0, 200, 255);
-		SetEntityRenderColor(npc.m_iWearable3, 200, 0, 200, 255);
-		SetEntityRenderColor(npc.m_iWearable4, 200, 0, 200, 255);
-		SetEntityRenderColor(npc.m_iWearable5, 200, 0, 200, 255);
+		SetEntityRenderColor(npc.index, 125, 0, 125, 255);
+		SetEntityRenderColor(npc.m_iWearable2, 125, 0, 125, 255);
+		SetEntityRenderColor(npc.m_iWearable3, 125, 0, 125, 255);
+		SetEntityRenderColor(npc.m_iWearable4, 125, 0, 125, 255);
+		SetEntityRenderColor(npc.m_iWearable5, 125, 0, 125, 255);
 		
 		return npc;
 	}
