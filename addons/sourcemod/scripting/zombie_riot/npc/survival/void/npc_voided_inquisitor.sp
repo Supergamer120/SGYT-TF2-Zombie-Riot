@@ -131,13 +131,13 @@ methodmap Voidedinqusitor_trainee < CClotBody
 		SetEntProp(npc.index, Prop_Send, "m_nSkin", skin);
 	
 		npc.m_iWearable1 = npc.EquipItem("head", "models/player/items/spy/spy_charmers_chapeau.mdl");
-		SetEntityRenderColor(npc.m_iWearable1, 200, 0, 200, 255);
+		SetEntityRenderColor(npc.m_iWearable1, 225, 50, 225, 255);
 
 		npc.m_iWearable2 = npc.EquipItem("head", "models/workshop_partner/player/items/all_class/dex_glasses/dex_glasses_spy.mdl");
 		SetEntityRenderColor(npc.m_iWearable2, 50, 0, 50, 255);
 		npc.m_iWearable3 = npc.EquipItem("head", "models/workshop/weapons/c_models/c_switchblade/c_switchblade.mdl");
 		npc.m_iWearable4 = npc.EquipItem("head", "models/workshop/player/items/spy/dec23_strasbourg_scholar/dec23_strasbourg_scholar.mdl");
-		SetEntityRenderColor(npc.m_iWearable4, 200, 0, 200, 255);
+		SetEntityRenderColor(npc.m_iWearable4, 225, 50, 225, 255);
 		SetEntityRenderColor(npc.index, 200, 0, 200, 255);
 
 		SetEntProp(npc.m_iWearable1, Prop_Send, "m_nSkin", skin);
