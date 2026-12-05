@@ -113,7 +113,7 @@ methodmap VoidedPerro < CClotBody
 		SetEntityRenderColor(npc.index, 200, 0, 200, 255);
 
 		npc.m_iWearable1 = npc.EquipItem("head", "models/weapons/c_models/c_pickaxe/c_pickaxe.mdl");
-		SetEntityRenderColor(npc.m_iWearable1, 200, 0, 200, 255);
+		SetEntityRenderColor(npc.m_iWearable1, 200, 125, 200, 255);
 
 		npc.m_iWearable2 = npc.EquipItem("head", "models/workshop/player/items/soldier/fall17_attack_packs/fall17_attack_packs.mdl");
 		SetEntProp(npc.m_iWearable2, Prop_Send, "m_nSkin", 1);
