@@ -139,8 +139,8 @@ methodmap VoidedRana < CClotBody
 		SetEntProp(npc.m_iWearable1, Prop_Send, "m_nSkin", skin);
 		SetEntProp(npc.m_iWearable2, Prop_Send, "m_nSkin", skin);
 
-		SetEntityRenderColor(npc.m_iWearable1, 200, 0, 200, 255);
-		SetEntityRenderColor(npc.m_iWearable2, 200, 0, 200, 255);
+		SetEntityRenderColor(npc.m_iWearable1, 125, 0, 175, 255);
+		SetEntityRenderColor(npc.m_iWearable2, 100, 0, 100, 255);
 
 		return npc;
 	}
