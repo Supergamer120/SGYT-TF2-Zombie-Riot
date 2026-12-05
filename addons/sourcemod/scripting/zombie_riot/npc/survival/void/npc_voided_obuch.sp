@@ -80,7 +80,7 @@ static const char g_MeleeAttackSounds[][] = {
 };
 
 
-static float f_ObuchSameEnemyAttacked[MAXENTITIES];
+static float f_VoidedObuchSameEnemyAttacked[MAXENTITIES];
 void VoidedObuch_OnMapStart_NPC()
 {
 	for (int i = 0; i < (sizeof(g_DeathSounds));	   i++) { PrecacheSound(g_DeathSounds[i]);	   }
@@ -197,18 +197,22 @@ methodmap VoidedObuch < CClotBody
 		
 		npc.m_flMeleeArmor = 1.0;
 		npc.m_flRangedArmor = 1.0;
-		npc.m_flSpeed = 300.0;
+		npc.m_flSpeed = 225.0;
 		
 
 		f_VoidedObuchSameEnemyAttacked[npc.index] = 1.0;
 		
 		npc.m_iWearable1 = npc.EquipItem("weapon_bone", "models/workshop/weapons/c_models/c_powerjack/c_powerjack.mdl");
-		SetVariantString("1.0");
+		SetVariantString("1.5");
 		AcceptEntityInput(npc.m_iWearable1, "SetModelScale");
 		
 		npc.m_iWearable2 = npc.EquipItem("weapon_bone", "models/workshop/player/items/demo/bak_hood_of_sorrows/bak_hood_of_sorrows.mdl");
 		SetVariantString("1.15");
 		AcceptEntityInput(npc.m_iWearable2, "SetModelScale");
+
+		SetEntityRenderColor(npc.index, 200, 0, 200, 255);
+		SetEntityRenderColor(npc.m_iWearable1, 100, 0, 150, 255);
+		SetEntityRenderColor(npc.m_iWearable2, 225, 150, 225, 255);
 
 
 		
@@ -275,11 +279,12 @@ public void VoidedObuch_ClotThink(int iNPC)
 					
 					float vecHit[3];
 					TR_GetEndPosition(vecHit, swingTrace);
-					float damage = 65.0;
+					float damage = 25.0;
 					if(ShouldNpcDealBonusDamage(target))
 					{
-						damage *= 4.2;
+						damage *= 2.0;
 					}
+          			Elemental_AddVoidDamage(target, npc.index, 100, true, false);
 					
 					if(target > 0) 
 					{
@@ -356,28 +361,33 @@ public void VoidedObuch_ClotThink(int iNPC)
 					
 
 					npc.PlayMeleeSound();
-					f_ObuchSameEnemyAttacked[npc.index] -= 0.35;
-					if(f_ObuchSameEnemyAttacked[npc.index] < 0.4)
+					f_ObuchSameEnemyAttacked[npc.index] -= 0.5;
+					if(f_ObuchSameEnemyAttacked[npc.index] < 0.5)
 					{
-						f_ObuchSameEnemyAttacked[npc.index] = 0.4;
+						f_ObuchSameEnemyAttacked[npc.index] = 0.5;
 					}
 					float Armor_Max = 1.5;
 						
 					int red = 255;
-					int green = 255;
-					int blue = 0;
+					int green = 0;
+					int blue = 255;
 
 					red = RoundToNearest(f_ObuchSameEnemyAttacked[npc.index] * 255.0  / Armor_Max);
-					green = RoundToNearest(f_ObuchSameEnemyAttacked[npc.index] * 255.0  / Armor_Max);
+					blue = RoundToNearest(f_ObuchSameEnemyAttacked[npc.index] * 255.0  / Armor_Max);
 							
-					red = 255 - red;
+					red = 255 - red + 100;
+
+					if(red > 225)
+					{
+						red = 225;
+					}
 
 					SetEntityRenderColor(npc.m_iWearable1, red, green, blue, 255);
 
 
-					npc.m_flAttackHappens = gameTime + 0.35;
+					npc.m_flAttackHappens = gameTime + 0.5;
 
-					npc.m_flDoingAnimation = gameTime + 0.35;
+					npc.m_flDoingAnimation = gameTime + 0.5;
 					npc.m_flNextMeleeAttack = gameTime + f_ObuchSameEnemyAttacked[npc.index];
 					npc.m_bisWalking = true;
 				}
@@ -403,13 +413,18 @@ public void VoidedObuch_ClotThink(int iNPC)
 		float Armor_Max = 1.5;
 						
 		int red = 255;
-		int green = 255;
-		int blue = 0;
+		int green = 0;
+		int blue = 255;
 
 		red = RoundToNearest(f_ObuchSameEnemyAttacked[npc.index] * 255.0  / Armor_Max);
-		green = RoundToNearest(f_ObuchSameEnemyAttacked[npc.index] * 255.0  / Armor_Max);
-							
-		red = 255 - red;
+		blue = RoundToNearest(f_ObuchSameEnemyAttacked[npc.index] * 255.0  / Armor_Max);
+								
+		red = 255 - red + 100;
+
+		if(red > 225)
+		{
+			red = 225;
+		}
 
 		SetEntityRenderColor(npc.m_iWearable1, red, green, blue, 255);
 	}
