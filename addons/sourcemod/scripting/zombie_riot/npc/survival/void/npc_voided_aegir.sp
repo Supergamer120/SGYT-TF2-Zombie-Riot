@@ -197,11 +197,16 @@ static void ClotThink(int iNPC)
 						
 						if(target <= MaxClients && (Armor_Charge[target] < 0 || TF2_IsPlayerInCondition(target, TFCond_Milked) || TF2_IsPlayerInCondition(target, TFCond_Jarated)))
 						{
-							damage *= Rogue_Paradox_RedMoon() ? 40.0 : 4.0;
+							damage *= Rogue_Paradox_RedMoon() ? 30.0 : 2.0;
 						}
 
 						npc.PlayMeleeHitSound();
 						SDKHooks_TakeDamage(target, npc.index, npc.index, damage, DMG_CLUB|DMG_PREVENT_PHYSICS_FORCE);
+
+						float flMaxhealth = float(ReturnEntityMaxHealth(npc.index));
+						flMaxhealth *= 0.0001;
+						flMaxhealth *= NpcDoHealthRegenScaling(npc.index);
+						HealEntityGlobal(npc.index, npc.index, flMaxhealth, 0.15, 0.0, HEAL_SELFHEAL);
 					}
 				}
 
