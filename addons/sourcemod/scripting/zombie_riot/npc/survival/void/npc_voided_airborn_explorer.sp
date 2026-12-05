@@ -170,10 +170,9 @@ methodmap VoidedAirbornExplorer < CClotBody
 		SetEntProp(npc.m_iWearable4, Prop_Send, "m_nSkin", skin);
 
 		SetEntityRenderColor(npc.index, 200, 0, 200, 255);
-	  SetEntityRenderColor(npc.m_iWearable1, 200, 0, 200, 200);
-  	SetEntityRenderColor(npc.m_iWearable2, 200, 0, 200, 255);
-		SetEntityRenderColor(npc.m_iWearable3, 200, 0, 200, 255);
-		SetEntityRenderColor(npc.m_iWearable4, 200, 0, 200, 255);
+  		SetEntityRenderColor(npc.m_iWearable2, 100, 0, 100, 255);
+		SetEntityRenderColor(npc.m_iWearable3, 150, 0, 150, 255);
+		SetEntityRenderColor(npc.m_iWearable4, 100, 0, 100, 255);
 		
 		return npc;
 	}
