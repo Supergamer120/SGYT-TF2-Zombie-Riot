@@ -426,7 +426,7 @@ static int VoidedTankerSelfDefense(VoidedTanker npc, float gameTime, int target,
 							damageDealt *= 3.0;
 
 						SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_BULLET, -1, _, vecHit);
-						Elemental_AddVoidDamage(target, npc.index, 150, true, true);
+						Elemental_AddVoidDamage(target, npc.index, 100, true, true);
 					}
 				}
 				delete swingTrace;
