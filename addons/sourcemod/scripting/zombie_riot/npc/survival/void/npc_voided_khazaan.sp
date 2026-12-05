@@ -131,7 +131,7 @@ methodmap VoidedKhazaan < CClotBody
 		npc.m_flSpeed = 280.0;
 
 		if(Rogue_Paradox_ExtremeHeat())
-			fl_Extra_Speed[npc.index] *= 1.2;
+			fl_Extra_Speed[npc.index] *= 1.1;
 		
 		
 		int skin = 1;
@@ -146,6 +146,10 @@ methodmap VoidedKhazaan < CClotBody
 		SetEntProp(npc.m_iWearable1, Prop_Send, "m_nSkin", skin);
 		SetEntProp(npc.m_iWearable2, Prop_Send, "m_nSkin", skin);
 		SetEntProp(npc.m_iWearable3, Prop_Send, "m_nSkin", skin);
+
+		SetEntityRenderColor(npc.index, 200, 0, 200, 255);
+		SetEntityRenderColor(npc.m_iWearable2, 100, 0, 100, 255);
+		SetEntityRenderColor(npc.m_iWearable2, 100, 0, 100, 255);
 		
 		return npc;
 	}
