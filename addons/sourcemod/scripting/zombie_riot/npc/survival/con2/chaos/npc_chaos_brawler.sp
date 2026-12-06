@@ -191,7 +191,7 @@ methodmap ChaosBrawler < CClotBody
 		npc.m_fbRangedSpecialOn = false;
 		fl_TotalArmor[npc.index] = 0.25;
 
-		SetEntityRenderColor(npc.index, 150, 150, 150, 255);		
+		SetEntityRenderColor(npc.index, 50, 50, 50, 255);		
 
 		float flPos[3], flAng[3];
 				
