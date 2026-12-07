@@ -361,10 +361,10 @@ public void VoidedObuch_ClotThink(int iNPC)
 					
 
 					npc.PlayMeleeSound();
-					f_ObuchSameEnemyAttacked[npc.index] -= 0.5;
-					if(f_ObuchSameEnemyAttacked[npc.index] < 0.5)
+					f_VoidedObuchSameEnemyAttacked[npc.index] -= 0.5;
+					if(f_VoidsdObuchSameEnemyAttacked[npc.index] < 0.5)
 					{
-						f_ObuchSameEnemyAttacked[npc.index] = 0.5;
+						f_VoidedObuchSameEnemyAttacked[npc.index] = 0.5;
 					}
 					float Armor_Max = 1.5;
 						
@@ -372,8 +372,8 @@ public void VoidedObuch_ClotThink(int iNPC)
 					int green = 0;
 					int blue = 255;
 
-					red = RoundToNearest(f_ObuchSameEnemyAttacked[npc.index] * 255.0  / Armor_Max);
-					blue = RoundToNearest(f_ObuchSameEnemyAttacked[npc.index] * 255.0  / Armor_Max);
+					red = RoundToNearest(f_VoidedObuchSameEnemyAttacked[npc.index] * 255.0  / Armor_Max);
+					blue = RoundToNearest(f_VoidedObuchSameEnemyAttacked[npc.index] * 255.0  / Armor_Max);
 							
 					red = 255 - red + 100;
 
