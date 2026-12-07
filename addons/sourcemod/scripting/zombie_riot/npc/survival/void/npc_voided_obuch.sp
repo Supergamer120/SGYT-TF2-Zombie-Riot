@@ -388,7 +388,7 @@ public void VoidedObuch_ClotThink(int iNPC)
 					npc.m_flAttackHappens = gameTime + 0.5;
 
 					npc.m_flDoingAnimation = gameTime + 0.5;
-					npc.m_flNextMeleeAttack = gameTime + f_ObuchSameEnemyAttacked[npc.index];
+					npc.m_flNextMeleeAttack = gameTime + f_VoidedObuchSameEnemyAttacked[npc.index];
 					npc.m_bisWalking = true;
 				}
 			}
@@ -404,10 +404,10 @@ public void VoidedObuch_ClotThink(int iNPC)
 
 	if(npc.m_flNextMeleeAttack < gameTime)
 	{
-		f_ObuchSameEnemyAttacked[npc.index] += 0.025;
-		if(f_ObuchSameEnemyAttacked[npc.index] > 1.0)
+		f_VoidedObuchSameEnemyAttacked[npc.index] += 0.025;
+		if(f_VoidedObuchSameEnemyAttacked[npc.index] > 1.0)
 		{
-			f_ObuchSameEnemyAttacked[npc.index] = 1.0;
+			f_VoidedObuchSameEnemyAttacked[npc.index] = 1.0;
 		}
 
 		float Armor_Max = 1.5;
@@ -416,8 +416,8 @@ public void VoidedObuch_ClotThink(int iNPC)
 		int green = 0;
 		int blue = 255;
 
-		red = RoundToNearest(f_ObuchSameEnemyAttacked[npc.index] * 255.0  / Armor_Max);
-		blue = RoundToNearest(f_ObuchSameEnemyAttacked[npc.index] * 255.0  / Armor_Max);
+		red = RoundToNearest(f_VoidedObuchSameEnemyAttacked[npc.index] * 255.0  / Armor_Max);
+		blue = RoundToNearest(f_VoidedObuchSameEnemyAttacked[npc.index] * 255.0  / Armor_Max);
 								
 		red = 255 - red + 100;
 
