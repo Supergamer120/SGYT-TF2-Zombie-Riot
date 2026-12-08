@@ -277,7 +277,7 @@ static void Internal_ClotThink(int iNPC)
 				npc.SetGoalEntity(PrimaryThreatIndex);
 			}
 
-			if(npc.m_flJumpCooldown < GetGameTime(npc.index) && VoidArea_TouchingAbyss(npc.m_iTarget))
+			if(npc.m_flJumpCooldown < GetGameTime(npc.index) && SeaFounder_TouchingAbyss(npc.m_iTarget))
 			{
 				if(Can_I_See_Enemy_Only(npc.index, npc.m_iTarget))
 				{
