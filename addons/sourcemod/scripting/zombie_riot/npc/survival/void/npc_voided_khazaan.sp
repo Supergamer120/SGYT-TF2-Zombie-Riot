@@ -157,7 +157,7 @@ methodmap VoidedKhazaan < CClotBody
 	property float m_flVoidDamagePlus
 	{
 		public get() { return this.m_flHurtie; }
-		public set(int value) { this.m_flHurtie = value; }
+		public set(float value) { this.m_flHurtie = value; }
 	}
 }
 
