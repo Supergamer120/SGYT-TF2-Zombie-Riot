@@ -125,7 +125,7 @@ methodmap VoidedKhazaan < CClotBody
 		func_NPCOnTakeDamage[npc.index] = view_as<Function>(VoidedKhazaan_OnTakeDamage);
 		func_NPCThink[npc.index] = view_as<Function>(VoidedKhazaan_ClotThink);
 		
-		npc.m_flVoidDamagePlus = 10.0;
+		npc.m_flVoidDamagePlus = 10;
 		
 		npc.StartPathing();
 		npc.m_flSpeed = 280.0;
@@ -154,10 +154,10 @@ methodmap VoidedKhazaan < CClotBody
 		return npc;
 	}
 
-	property float m_flVoidDamagePlus
+	property int m_flVoidDamagePlus
 	{
-		public get() { return this.m_flHurtie; }
-		public set(float value) { this.m_flHurtie = value; }
+		public get() { return this.m_iMedkitAnnoyance; }
+		public set(int value) { this.m_iMedkitAnnoyance = value; }
 	}
 }
 
@@ -278,11 +278,11 @@ void VoidedKhazaanSelfDefense(VoidedKhazaan npc, float gameTime, int target, flo
 				if(IsValidEnemy(npc.index, target))
 				{
 					float damageDealt = 25.0;
-					npc.m_flVoidDamagePlus += 1.0;
+					npc.m_flVoidDamagePlus += 1;
 					if(npc.m_iOverlordComboAttack >= 2)
 					{
 						damageDealt *= 2.0;
-						npc.m_flVoidDamagePlus += 1.0;
+						npc.m_flVoidDamagePlus += 1;
 						Custom_Knockback(npc.index, target, 550.0, true, true); 
 						if(GetTeam(npc.index) != TFTeam_Red)
 						{
