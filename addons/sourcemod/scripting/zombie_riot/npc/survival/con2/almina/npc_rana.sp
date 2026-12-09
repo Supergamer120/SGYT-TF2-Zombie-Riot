@@ -102,7 +102,7 @@ methodmap AlminaRana < CClotBody
 	
 	public AlminaRana(float vecPos[3], float vecAng[3], int ally)
 	{
-		AlminaRana npc = view_as<AlminaRana>(CClotBody(vecPos, vecAng, "models/player/soldier.mdl", "1.0", "5000", ally, false, true));
+		AlminaRana npc = view_as<AlminaRana>(CClotBody(vecPos, vecAng, "models/player/soldier.mdl", "1.0", "5000", ally));
 		
 		i_NpcWeight[npc.index] = 3;
 		FormatEx(c_HeadPlaceAttachmentGibName[npc.index], sizeof(c_HeadPlaceAttachmentGibName[]), "head");
