@@ -407,7 +407,7 @@ int Alminainqusitor_traineeSelfDefense(Alminainqusitor_trainee npc, float gameTi
 					//gimic of new wavetype, but silenceable.
 					
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DamageType, -1, _, vecHit);
-					npc.m_iAttacksTillReload += 3;
+					npc.m_iAttacksTillReload += 1;
 					npc.m_flNextMeleeAttack = gameTime + 0.2;
 
 					bool DoEffect = false;
