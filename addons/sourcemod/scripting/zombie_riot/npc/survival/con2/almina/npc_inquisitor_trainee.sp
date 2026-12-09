@@ -106,7 +106,7 @@ methodmap Alminainqusitor_trainee < CClotBody
 	{
 		Alminainqusitor_trainee npc = view_as<Alminainqusitor_trainee>(CClotBody(vecPos, vecAng, "models/player/spy.mdl", "1.0", "5000", ally));
 		
-		i_NpcWeight[npc.index] = 3;
+		i_NpcWeight[npc.index] = 1;
 		FormatEx(c_HeadPlaceAttachmentGibName[npc.index], sizeof(c_HeadPlaceAttachmentGibName[]), "head");
 		
 		npc.SetActivity("ACT_MP_RUN_MELEE");
