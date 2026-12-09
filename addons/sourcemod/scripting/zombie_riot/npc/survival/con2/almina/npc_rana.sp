@@ -104,7 +104,7 @@ methodmap AlminaRana < CClotBody
 	{
 		AlminaRana npc = view_as<AlminaRana>(CClotBody(vecPos, vecAng, "models/player/soldier.mdl", "1.0", "5000", ally));
 		
-		i_NpcWeight[npc.index] = 3;
+		i_NpcWeight[npc.index] = 2;
 		FormatEx(c_HeadPlaceAttachmentGibName[npc.index], sizeof(c_HeadPlaceAttachmentGibName[]), "head");
 		
 		int iActivity = npc.LookupActivity("ACT_MP_RUN_MELEE");
