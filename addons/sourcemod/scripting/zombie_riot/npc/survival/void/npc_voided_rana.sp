@@ -102,9 +102,9 @@ methodmap VoidedRana < CClotBody
 	
 	public VoidedRana(float vecPos[3], float vecAng[3], int ally)
 	{
-		VoidedRana npc = view_as<VoidedRana>(CClotBody(vecPos, vecAng, "models/player/soldier.mdl", "1.0", "5000", ally, false, true));
+		VoidedRana npc = view_as<VoidedRana>(CClotBody(vecPos, vecAng, "models/player/soldier.mdl", "1.0", "5000", ally));
 		
-		i_NpcWeight[npc.index] = 3;
+		i_NpcWeight[npc.index] = 2;
 		FormatEx(c_HeadPlaceAttachmentGibName[npc.index], sizeof(c_HeadPlaceAttachmentGibName[]), "head");
 		
 		int iActivity = npc.LookupActivity("ACT_MP_RUN_MELEE");
