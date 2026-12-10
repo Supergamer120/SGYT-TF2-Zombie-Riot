@@ -148,8 +148,9 @@ methodmap VoidedKhazaan < CClotBody
 		SetEntProp(npc.m_iWearable3, Prop_Send, "m_nSkin", skin);
 
 		SetEntityRenderColor(npc.index, 200, 0, 200, 255);
+		SetEntityRenderColor(npc.m_iWearable1, 200, 0, 200, 255);
 		SetEntityRenderColor(npc.m_iWearable2, 100, 0, 100, 255);
-		SetEntityRenderColor(npc.m_iWearable2, 100, 0, 100, 255);
+		SetEntityRenderColor(npc.m_iWearable3, 100, 0, 100, 255);
 		
 		return npc;
 	}
