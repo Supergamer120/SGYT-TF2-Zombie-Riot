@@ -120,7 +120,7 @@ methodmap VoidedDestructor < CSeaBody
 	    SetEntityRenderColor(npc.m_iWearable4, 150, 0, 150, 255);
 
 		npc.m_flMeleeArmor = 1.0;
-		npc.m_flRangedArmor = 0.5;
+		npc.m_flRangedArmor = 0.65;
 		return npc;
 	}
 }
@@ -177,11 +177,13 @@ static void VoidedDestructor_ClotThink(int iNPC)
 			npc.m_flNextMeleeAttack = gameTime + 3.0;
 
 			float radius = 400.0;
+			float speed = 0.6;
 			if(NpcStats_VestanCallToArms(npc.index))
+				speed *= 0.6;
 				radius = 500.0;
 
 			npc.PlayExplosionSound();
-			spawnRing_Vectors(vecMe, radius, 0.0, 0.0, 100.0, "materials/sprites/laserbeam.vmt", 200, 50, 255, 175, 1, 0.5, 10.0, 0.1, 1, 640.0);
+			spawnRing_Vectors(vecMe, radius, 0.0, 0.0, 100.0, "materials/sprites/laserbeam.vmt", 200, 50, 255, 175, 1, speed, 10.0, 0.1, 1, 640.0);
 			Explode_Logic_Custom(25.0, -1, npc.index, -1, vecMe, radius, _, 0.75, true, _, false, _, VoidedDestructor_ExplodePost);
 		}
 	}
