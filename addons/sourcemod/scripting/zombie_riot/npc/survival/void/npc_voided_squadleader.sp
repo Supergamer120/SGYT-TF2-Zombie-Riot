@@ -146,7 +146,7 @@ methodmap VoidedSquadleader < CClotBody
 		npc.m_flNextRangedAttack = 0.0;
 		npc.m_flNextRangedAttackHappening = 0.0;
 		npc.m_iChanged_WalkCycle = 1;
-		npc.m_iMaxAmmo = 10;
+		npc.m_iMaxAmmo = 5;
 		
 		if(StrContains(data, "maxclip") != -1)
 		{
@@ -331,14 +331,35 @@ static int VoidedSquadleaderSelfDefense(VoidedSquadleader npc, float gameTime, i
 					if(IsValidEnemy(npc.index, target))
 					{
 						float damageDealt = 50.0;
+
+						if(NpcStats_VestanCallToArms(npc.index))
+						{
+							if(npc.m_iOverlordComboAttack >= 1)
+							{
+								damageDealt *= 2.0;
+								Custom_Knockback(npc.index, target, 1000.0, true, true); 
+								npc.m_iAmmo += 5;
+							}
+						}
+						if(npc.m_iOverlordComboAttack >= 5)
+						{
+							damageDealt *= 2.0;
+							Custom_Knockback(npc.index, target, 1000.0, true, true); 
+							npc.m_iAmmo += 5;
+						}
 						if(ShouldNpcDealBonusDamage(target))
 							damageDealt *= 2.5;
+          				Elemental_AddVoidDamage(target, npc.index, 25, true, false);
 
 						SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);
 
 						// Hit sound
 						npc.PlayMeleeHitSound();
 					} 
+				}
+				if(npc.m_iOverlordComboAttack >= 5)
+				{
+					npc.m_iOverlordComboAttack = 0;
 				}
 				delete swingTrace;
 			}
@@ -354,6 +375,7 @@ static int VoidedSquadleaderSelfDefense(VoidedSquadleader npc, float gameTime, i
 				{
 					npc.m_iTarget = Enemy_I_See;
 					npc.PlayMeleeSound();
+					npc.m_iOverlordComboAttack++;
 					npc.AddGesture("ACT_MP_ATTACK_STAND_ITEM1");
 					
 					npc.m_flAttackHappens = gameTime + 0.25;
@@ -380,8 +402,7 @@ static int VoidedSquadleaderSelfDefense(VoidedSquadleader npc, float gameTime, i
 				Handle swingTrace;
 				if(npc.DoSwingTrace(swingTrace, target, { 9999.0, 9999.0, 9999.0 }))
 				{
-					if(!NpcStats_VestanCallToArms(npc.index))
-						npc.m_iAmmo--;
+					npc.m_iAmmo--;
 					target = TR_GetEntityIndex(swingTrace);	
 					
 					float vecHit[3];
@@ -389,7 +410,7 @@ static int VoidedSquadleaderSelfDefense(VoidedSquadleader npc, float gameTime, i
 					float origin[3], angles[3];
 					view_as<CClotBody>(npc.m_iWearable1).GetAttachment("muzzle", origin, angles);
 					ShootLaser(npc.m_iWearable1, "bullet_tracer02_blue", origin, vecHit, false );
-					npc.m_flNextRangedAttack = gameTime + 1.0;
+					npc.m_flNextRangedAttack = gameTime + 0.4;
 
 					if(IsValidEnemy(npc.index, target))
 					{
