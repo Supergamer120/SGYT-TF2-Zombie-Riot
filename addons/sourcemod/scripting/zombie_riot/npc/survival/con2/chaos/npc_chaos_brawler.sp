@@ -182,6 +182,8 @@ methodmap ChaosBrawler < CClotBody
 		func_NPCOnTakeDamage[npc.index] = ChaosBrawler_OnTakeDamage;
 		func_NPCThink[npc.index] = ChaosBrawler_ClotThink;
 
+		npc.m_flChaosDamagePlus = 50;
+
 		npc.m_iState = 0;
 		npc.m_flSpeed = 300.0;
 		npc.m_flNextRangedAttack = 0.0;
@@ -201,6 +203,12 @@ methodmap ChaosBrawler < CClotBody
 		npc.StartPathing();
 		
 		return npc;
+	}
+
+	property int m_flChaosDamagePlus
+	{
+		public get() { return this.m_iMedkitAnnoyance; }
+		public set(int value) { this.m_iMedkitAnnoyance = value; }
 	}
 }
 
@@ -257,7 +265,8 @@ public void ChaosBrawler_ClotThink(int iNPC)
 					
 					float vecHit[3];
 					TR_GetEndPosition(vecHit, swingTrace);
-					float damage = 110.0;
+					float damage = 100.0;
+					npc.m_flChaosDamagePlus += 10;
 
 					if(ShouldNpcDealBonusDamage(target))
 					{
@@ -268,7 +277,7 @@ public void ChaosBrawler_ClotThink(int iNPC)
 					{
 						npc.PlayMeleeHitSound();
 						SDKHooks_TakeDamage(target, npc.index, npc.index, damage, DMG_CLUB, -1, _, vecHit);
-						Elemental_AddChaosDamage(target, npc.index, 200, false, true); 
+						Elemental_AddChaosDamage(target, npc.index, npc.m_flChaosDamagePlus, false, true); 
 					}
 				}
 				delete swingTrace;
