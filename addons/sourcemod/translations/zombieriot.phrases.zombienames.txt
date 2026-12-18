@@ -8362,7 +8362,7 @@
 	}
 	"Voided Khazaan Desc" 
 	{
-		"en"	"Being deep inside the deserts of Al'Hallam couldn't hide them from the void \n-Each 2nd melee attack that hits grants decaying resistances.\n-knocks you back.\n-deals more damage.\n-and permanently increases his void affliction on hit."
+		"en"	"Being deep inside the deserts of Al'Hallam couldn't hide them from the void \n-Every hit gives a permament buff in void affliction.\n-Each 2nd melee attack that hits grants decaying resistances.\n-knocks you back.\n-deals more damage.\n-and doubles the permament void affliction on hit."
 	}
 	"Voided Obuch"
 	{
