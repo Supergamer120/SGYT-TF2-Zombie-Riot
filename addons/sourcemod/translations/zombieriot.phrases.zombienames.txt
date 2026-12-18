@@ -8276,6 +8276,16 @@
 		"en"	"As their Ekas got infected, so did they.\nThe Sea now gives them the ability to summon their Dweller-infected Ekas to aid in battle.\n-Shoots bullets then runs up to you to kick\nAfter kick:\n-Spawns a Merlton and drops down Abyssal Weeds. \n-Launches a rocket at you and reloads his pistol"
 		"ko" 	"에카스가 감염되었으니, 그들도 그렇게 되었겠죠.\n바다가 그들에게 드웰러에 감염된 에카스를 소환하는 능력을 부여했습니다.\n-총을 수차례 발사한 후 대상에게 돌격하여 발차기 공격 사용\n-발차기 공격 사용 후:\n 멀톤을 소환하고 심연 해초 생성\n 대상에게 로켓을 발사 후 권총 재장전"
 	}
+			"Voided Rana"
+			{
+				"en"	"Voided Rana"
+				"ko" 	"공허화된 라나"
+			}
+			"Voided Rana Desc"
+			{
+				"en"	"Alminan now taken by the void.\n-Gives armor and shield to all allies near it if it hits something\nArmor is reduced if it's an ubered enemy or a building."
+				"ko" 	"공허에 집어삼켜진 알미나인입니다.\n-적중시 주변의 모든 아군에게 아머와 보호막을 부여합니다.\n 대상이 우버차지 상태이거나 구조물이라면 아머 부여량이 감소합니다."
+			}
 	"Voided Vanguard"
 	{
 		"en"	"Voided Vanguard"
