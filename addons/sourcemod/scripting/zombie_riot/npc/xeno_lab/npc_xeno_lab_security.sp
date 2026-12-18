@@ -201,17 +201,20 @@ methodmap XenoLabSecurity < CClotBody
 		}
 		
 		npc.m_iWearable1 = npc.EquipItem("head", "models/workshop/player/items/heavy/robo_heavy_chief/robo_heavy_chief.mdl");
-		npc.m_iWearable2 = npc.EquipItem("head", "models/workshop/player/items/heavy/spr18_tsar_platinum/spr18_tsar_platinum.mdl");
-		npc.m_iWearable3 = npc.EquipItem("head", "models/workshop/player/items/heavy/spr18_starboard_crusader/spr18_starboard_crusader.mdl");
-		npc.m_iWearable4 = npc.EquipItem("head", "models/workshop/player/items/heavy/sum23_hog_heels/sum23_hog_heels.mdl");
+		npc.m_iWearable2 = npc.EquipItem("head", "models/workshop/player/items/heavy/sbox2014_war_helmet/sbox2014_war_helmet.mdl");
+		npc.m_iWearable3 = npc.EquipItem("head", "models/player/items/soldier/hwn_soldier_misc1.mdl");
+		npc.m_iWearable4 = npc.EquipItem("head", "models/player/items/heavy/big_jaw.mdl");
 		npc.m_iWearable5 = npc.EquipItem("head", SECURITY_FAKE_MODEL);
+		npc.m_iWearable6 = npc.EquipItem("head", "models/workshop/player/items/demo/sf14_deadking_pauldrons/sf14_deadking_pauldrons.mdl");
+		SetVariantString("1.2");
 		
 		SetEntityRenderMode(npc.index, RENDER_NONE);
 		SetEntityRenderColor(npc.m_iWearable1, 50, 200, 50, 255);
-		SetEntityRenderColor(npc.m_iWearable2, 50, 200, 50, 255);
+		SetEntityRenderColor(npc.m_iWearable2, 100, 150, 100, 255);
 		SetEntityRenderColor(npc.m_iWearable3, 50, 200, 50, 255);
 		SetEntityRenderColor(npc.m_iWearable4, 50, 200, 50, 255);
 		SetEntityRenderColor(npc.m_iWearable5, 50, 200, 50, 255);
+		SetEntityRenderColor(npc.m_iWearable6, 50, 200, 50, 255);
 		
 		npc.m_bThisNpcIsABoss = true;
 		npc.StartPathing();
