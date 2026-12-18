@@ -92,7 +92,7 @@ methodmap VoidedVanguard < CClotBody
 	
 	public VoidedVanguard(float vecPos[3], float vecAng[3], int ally)
 	{
-		VoidedVanguard npc = view_as<VoidedVanguard>(CClotBody(vecPos, vecAng, COMBINE_CUSTOM_MODEL, "1.15", "100000", ally, false));
+		VoidedVanguard npc = view_as<VoidedVanguard>(CClotBody(vecPos, vecAng, COMBINE_CUSTOM_MODEL, "1.15", "75000", ally, false));
 
 		SetVariantInt(4);
 		AcceptEntityInput(npc.index, "SetBodyGroup");
