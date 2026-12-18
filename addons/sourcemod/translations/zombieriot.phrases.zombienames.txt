@@ -8313,7 +8313,6 @@
 	}
 	"Voided Perro Desc"
 	{
-
 		"en"	"A ''dog'' that got infected by the void.\n-Increases damage and resistances, and loses speed, as health decreases, up to x5.\n-In Red Moon, cap is increased to x10."
 		"ko" 	"공허에 감염당한 ''개''입니다.\n-체력이 감소할 수록 피해량과 저항력이 5배까지 증가, 대신 이동 속도가 감소\n-붉은 달(로그2): 상한이 10배로 증가"
 	}
@@ -8355,6 +8354,24 @@
 	{
 		"en"	"Even after Kahmlstein's sacrifice, something is still commanding the void to invade us.\n-Can jump at you.\nWhile midair:\n-they gain 3x damage, 3x range, give void affliction, and take less damage."
 		"ko" 	"카멜슈타인의 희생 후에도, 무언가 공허의 침공을 지휘하고 있습니다.\n-대상에게 뛰어들 수 있습니다.\n-공중에 떠있는 상태일 시:\n 피해량과 사정거리가 3배로 증가하고 공허 원소 피해를 부여하며, 받는 피해가 감소합니다."
+	}
+	"Voided Khazaan"
+	{
+		"en"	"Voided Khazaan"
+		"ko"	"카잔"
+	}
+	"Voided Khazaan Desc" 
+	{
+		"en"	"Being deep inside the deserts of Al'Hallam couldn't hide them from the void \n-Each 2nd melee attack that hits grants decaying resistances.\n-knocks you back.\n-deals more damage.\n-and permanently increases his void affliction on hit."
+	}
+	"Voided Obuch"
+	{
+		"en"	"Voided Obuch"
+		"ko"	"오부치"
+	}
+	"Voided Obuch Desc"
+	{
+		"en"	"Just like the sea, Alaxios can't save his soldier if they get voided. \n-Attacks faster the more it attacks\nThis wears off slowly after enough time without attacking"
 	}
 	"Voided ScoutSquad Leader"
 	{
