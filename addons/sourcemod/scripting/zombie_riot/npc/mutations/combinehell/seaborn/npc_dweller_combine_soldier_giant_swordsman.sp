@@ -51,7 +51,7 @@ static const char g_RangedReloadSound[][] = {
 
 //int g_iPathLaserModelIndex = -1;
 
-void CombineGaint_OnMapStart_NPC()
+void DwellerCombineGiant_OnMapStart_NPC()
 {
 	for (int i = 0; i < (sizeof(g_DeathSounds));	   i++) { PrecacheSound(g_DeathSounds[i]);	   }
 	for (int i = 0; i < (sizeof(g_HurtSounds));		i++) { PrecacheSound(g_HurtSounds[i]);		}
@@ -66,12 +66,12 @@ void CombineGaint_OnMapStart_NPC()
 
 
 	NPCData data;
-	strcopy(data.Name, sizeof(data.Name), "W.F. Giant Swordsman");
-	strcopy(data.Plugin, sizeof(data.Plugin), "npc_combine_soldier_giant_swordsman");
+	strcopy(data.Name, sizeof(data.Name), "Dweller W.F. Giant Swordsman");
+	strcopy(data.Plugin, sizeof(data.Plugin), "npc_dweller_combine_soldier_giant_swordsman");
 	strcopy(data.Icon, sizeof(data.Icon), "demoknight");
 	data.IconCustom = false;
 	data.Flags = MVM_CLASS_FLAG_MINIBOSS;
-	data.Category = Type_Common;
+	data.Category = Type_Dweller;
 	data.Func = ClotSummon;
 	NPC_Add(data);
 
@@ -79,9 +79,9 @@ void CombineGaint_OnMapStart_NPC()
 
 static any ClotSummon(int client, float vecPos[3], float vecAng[3], int team)
 {
-	return CombineGaint(vecPos, vecAng, team);
+	return DwellerCombineGiant(vecPos, vecAng, team);
 }
-methodmap CombineGaint < CClotBody
+methodmap DwellerCombineGiant < CClotBody
 {
 	public void PlayIdleSound() {
 		if(this.m_flNextIdleSound > GetGameTime(this.index))
@@ -155,9 +155,9 @@ methodmap CombineGaint < CClotBody
 	}
 	
 	
-	public CombineGaint(float vecPos[3], float vecAng[3], int ally)
+	public DwellerCombineGiant(float vecPos[3], float vecAng[3], int ally)
 	{
-		CombineGaint npc = view_as<CombineGaint>(CClotBody(vecPos, vecAng, COMBINE_CUSTOM_MODEL, "1.75", "5000", ally, false, true));
+		DwellerCombineGiant npc = view_as<DwellerCombineGiant>(CClotBody(vecPos, vecAng, COMBINE_CUSTOM_MODEL, "1.75", "5000", ally, false, true));
 		
 		i_NpcWeight[npc.index] = 3;
 		SetVariantInt(1);
@@ -174,13 +174,13 @@ methodmap CombineGaint < CClotBody
 		npc.m_iNpcStepVariation = STEPTYPE_COMBINE;
 		
 	
-		func_NPCDeath[npc.index] = CombineGaint_NPCDeath;
-		func_NPCOnTakeDamage[npc.index] = CombineGaint_OnTakeDamage;
-		func_NPCThink[npc.index] = CombineGaint_ClotThink;
+		func_NPCDeath[npc.index] = DwellerCombineGiant_NPCDeath;
+		func_NPCOnTakeDamage[npc.index] = DwellerCombineGiant_OnTakeDamage;
+		func_NPCThink[npc.index] = DwellerCombineGiant_ClotThink;
 		
 
 		npc.m_iState = 0;
-		npc.m_flSpeed = 120.0;
+		npc.m_flSpeed = 100.0;
 		npc.m_flNextRangedAttack = 0.0;
 		npc.m_flNextRangedSpecialAttack = 0.0;
 		npc.m_flAttackHappenswillhappen = false;
@@ -188,6 +188,7 @@ methodmap CombineGaint < CClotBody
 		npc.m_flGetClosestTargetTime = 0.0;
 		npc.StartPathing();
 		
+		SetEntityRenderColor(npc.index, 100, 100, 255, 255);
 		npc.m_iWearable1 = npc.EquipItem("weapon_bone", "models/weapons/c_models/c_claymore/c_claymore.mdl");
 		SetVariantString("0.7");
 		AcceptEntityInput(npc.m_iWearable1, "SetModelScale");
@@ -195,15 +196,16 @@ methodmap CombineGaint < CClotBody
 		npc.m_iWearable2 = npc.EquipItem("partyhat", "models/workshop/player/items/demo/jul13_trojan_helmet/jul13_trojan_helmet.mdl");
 		SetVariantString("1.25");
 		AcceptEntityInput(npc.m_iWearable2, "SetModelScale");
+		SetEntityRenderColor(npc.m_iWearable2, 100, 100, 255, 255);
 		
 		return npc;
 	}
 }
 
 
-public void CombineGaint_ClotThink(int iNPC)
+public void DwellerCombineGiant_ClotThink(int iNPC)
 {
-	CombineGaint npc = view_as<CombineGaint>(iNPC);
+	DwellerCombineGiant npc = view_as<DwellerCombineGiant>(iNPC);
 	
 	SetVariantInt(1);
 	AcceptEntityInput(iNPC, "SetBodyGroup");
@@ -410,13 +412,13 @@ public void CombineGaint_ClotThink(int iNPC)
 	npc.PlayIdleAlertSound();
 }
 
-public Action CombineGaint_OnTakeDamage(int victim, int &attacker, int &inflictor, float &damage, int &damagetype, int &weapon, float damageForce[3], float damagePosition[3], int damagecustom)
+public Action DwellerCombineGiant_OnTakeDamage(int victim, int &attacker, int &inflictor, float &damage, int &damagetype, int &weapon, float damageForce[3], float damagePosition[3], int damagecustom)
 {
 	//Valid attackers only.
 	if(attacker <= 0)
 		return Plugin_Continue;
 		
-	CombineGaint npc = view_as<CombineGaint>(victim);
+	DwellerCombineGiant npc = view_as<DwellerCombineGiant>(victim);
 
 	if (npc.m_flHeadshotCooldown < GetGameTime(npc.index))
 	{
@@ -427,9 +429,9 @@ public Action CombineGaint_OnTakeDamage(int victim, int &attacker, int &inflicto
 	return Plugin_Changed;
 }
 
-public void CombineGaint_NPCDeath(int entity)
+public void DwellerCombineGiant_NPCDeath(int entity)
 {
-	CombineGaint npc = view_as<CombineGaint>(entity);
+	DwellerCombineGiant npc = view_as<DwellerCombineGiant>(entity);
 	if(!npc.m_bGib)
 	{
 		npc.PlayDeathSound();	
