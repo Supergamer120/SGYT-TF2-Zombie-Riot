@@ -921,6 +921,7 @@ void NPC_ConfigSetup()
 	DwellerDDT_OnMapStart_NPC();
 	DwellerCombineMage_OnMapStart_NPC();
 	Dweller_Ekas_Piloteer_OnMapStart_NPC();
+	DwellerCombineGiant_OnMapStart_NPC();
 	VoidedVanguard_Precache();
 	VoidedTanker_OnMapStart_NPC();
 	VoidedRana_OnMapStart_NPC();
@@ -2380,6 +2381,7 @@ Action NpcSpecificOnTakeDamage(int victim, int &attacker, int &inflictor, float 
 #include "npc/survival/dweller/npc_dweller_combine_soldier_swordsman_ddt.sp"
 #include "npc/survival/dweller/npc_dweller_combine_soldier_mage.sp"
 #include "npc/survival/dweller/npc_dweller_combine_ekas_piloteer.sp"
+#include "npc/survival/dweller/npc_dweller_combine_soldier_giant_swordsman.sp"
 #include "npc/survival/void/npc_voided_vanguard.sp"
 #include "npc/survival/void/npc_voided_tanker.sp"
 #include "npc/survival/void/npc_voided_rana.sp"
