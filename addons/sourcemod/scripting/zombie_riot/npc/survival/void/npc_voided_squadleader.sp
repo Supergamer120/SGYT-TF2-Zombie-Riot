@@ -327,7 +327,15 @@ static int VoidedSquadleaderSelfDefense(VoidedSquadleader npc, float gameTime, i
 			npc.StartPathing();	
 			if(IsValidEntity(npc.m_iWearable1))
 				RemoveEntity(npc.m_iWearable1);
-			npc.m_flNextMeleeAttack = gameTime + 1.5;
+			
+			if(NpcStats_VestanCallToArms(npc.index))
+			{
+				npc.m_flNextMeleeAttack = gameTime + 0.5;
+			}
+			else
+			{
+				npc.m_flNextMeleeAttack = gameTime + 1.5;
+			}
 			npc.m_iWearable1 = npc.EquipItem("head", "models/workshop/weapons/c_models/c_battleaxe/c_battleaxe.mdl");
 			KillFeed_SetKillIcon(npc.index, "battleaxe");
 		}
@@ -354,15 +362,15 @@ static int VoidedSquadleaderSelfDefense(VoidedSquadleader npc, float gameTime, i
 						if(NpcStats_VestanCallToArms(npc.index))
 						{
 							damageDealt *= 2.0;
-							Custom_Knockback(npc.index, target, 500.0, true, true); 
+							Custom_Knockback(npc.index, target, 200.0, true, true); 
 							npc.m_iAmmo += 2;
 						}
 						else
 						{
-							if(npc.m_iOverlordComboAttack >= 5)
+							if(npc.m_iOverlordComboAttack >= 3)
 							{
 								damageDealt *= 2.0;
-								Custom_Knockback(npc.index, target, 1000.0, true, true); 
+								Custom_Knockback(npc.index, target, 500.0, true, true); 
 								npc.m_iAmmo += 5;
 							}
 						}
@@ -376,7 +384,7 @@ static int VoidedSquadleaderSelfDefense(VoidedSquadleader npc, float gameTime, i
 						npc.PlayMeleeHitSound();
 					} 
 				}
-				if(npc.m_iOverlordComboAttack >= 5)
+				if(npc.m_iOverlordComboAttack >= 3)
 				{
 					npc.m_iOverlordComboAttack = 0;
 				}
