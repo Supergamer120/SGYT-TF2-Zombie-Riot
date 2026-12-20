@@ -296,10 +296,10 @@ static void Internal_ClotThink(int iNPC)
 					if(Succeed)
 					{
 						npc.PlayTeleportSound();
-						ParticleEffectAt(PreviousPos, "teleported_blue", 0.5); //This is a permanent particle, gotta delete it manually...
+						ParticleEffectAt(PreviousPos, "teleported_blue", 0.25); //This is a permanent particle, gotta delete it manually...
 					
 						float WorldSpaceVec[3]; WorldSpaceCenter(npc.index, WorldSpaceVec);
-						ParticleEffectAt(WorldSpaceVec, "teleported_blue", 0.5); //This is a permanent particle, gotta delete it manually...
+						ParticleEffectAt(WorldSpaceVec, "teleported_blue", 0.25); //This is a permanent particle, gotta delete it manually...
 						float VecEnemy[3]; WorldSpaceCenter(npc.m_iTarget, VecEnemy);
 						npc.FaceTowards(VecEnemy, 15000.0);
 						npc.FaceTowards(vecTarget, 15000.0);
@@ -308,7 +308,7 @@ static void Internal_ClotThink(int iNPC)
 						static float flPos[3]; 
 						GetEntPropVector(npc.index, Prop_Data, "m_vecAbsOrigin", flPos);
 						flPos[2] += 5.0;
-						int particle = ParticleEffectAt(flPos, "utaunt_headless_glow", 1.5);
+						int particle = ParticleEffectAt(flPos, "utaunt_spirit_winter_rings", 1.5);
 						SetParent(npc.index, particle);
 					}
 					else
