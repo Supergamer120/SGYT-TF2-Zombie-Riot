@@ -186,6 +186,9 @@ methodmap DwellerCombineGiant < CClotBody
 		npc.m_flAttackHappenswillhappen = false;
 		npc.m_fbRangedSpecialOn = false;
 		npc.m_flGetClosestTargetTime = 0.0;
+		npc.m_flMeleeArmor = 0.75;
+		npc.m_flRangedArmor = 0.75;
+		npc.Anger = false;
 		npc.StartPathing();
 		
 		SetEntityRenderColor(npc.index, 100, 100, 255, 255);
@@ -224,6 +227,35 @@ public void DwellerCombineGiant_ClotThink(int iNPC)
 		npc.AddGesture("ACT_GESTURE_FLINCH_STOMACH", false);
 		npc.m_blPlayHurtAnimation = false;
 		npc.PlayHurtSound();
+		
+		int maxhealth = ReturnEntityMaxHealth(npc.index);
+		int health = GetEntProp(npc.index, Prop_Data, "m_iHealth");
+		
+		if(health < (maxhealth * 0.75))
+		{
+			npc.m_flMeleeArmor = 0.8;
+			npc.m_flRangedArmor = 0.8;
+		}
+		
+		if(health < (maxhealth * 0.5))
+		{
+			npc.m_flMeleeArmor = 0.85;
+			npc.m_flRangedArmor = 0.85;
+		}
+		
+		if(health < (maxhealth * 0.25))
+		{
+			npc.m_flMeleeArmor = 0.9;
+			npc.m_flRangedArmor = 0.9;
+		}
+
+		if(!npc.Anger)
+		{
+			if(health < (maxhealth / 2))
+			{
+				npc.Anger = true;
+			}
+		}
 	}
 	
 	float TrueArmor = 1.0;
@@ -243,7 +275,7 @@ public void DwellerCombineGiant_ClotThink(int iNPC)
 
 	if(npc.m_flGetClosestTargetTime < GetGameTime(npc.index))
 	{
-		npc.m_iTarget = GetClosestTarget(npc.index);
+		npc.m_iTarget = GetClosestTarget(npc.index, npc.Anger);
 		npc.m_flGetClosestTargetTime = GetGameTime(npc.index) + GetRandomRetargetTime();
 		npc.StartPathing();
 		
@@ -332,7 +364,8 @@ public void DwellerCombineGiant_ClotThink(int iNPC)
 					float WorldSpaceVec[3]; WorldSpaceCenter(npc.index, WorldSpaceVec);
 					npc.DispatchParticleEffect(npc.index, "mvm_soldier_shockwave", NULL_VECTOR, NULL_VECTOR, NULL_VECTOR, npc.FindAttachment("anim_attachment_LH"), PATTACH_POINT_FOLLOW, true);
 					
-					FireBullet(npc.index, npc.index, WorldSpaceVec, vecDir, 80.0, 150.0, DMG_CLUB, "bullet_tracer02_blue");
+					FireBullet(npc.index, npc.index, WorldSpaceVec, vecDir, 25.0, 150.0, DMG_CLUB, "bullet_tracer02_blue");
+					Custom_Knockback(npc.index, target, -150.0), true);
 				}
 			}
 			
@@ -371,12 +404,8 @@ public void DwellerCombineGiant_ClotThink(int iNPC)
 								if(target > 0) 
 								{
 									
-									if(!ShouldNpcDealBonusDamage(target))
-										SDKHooks_TakeDamage(target, npc.index, npc.index, 80.0, DMG_CLUB, -1, _, vecHit);
-									else
-										SDKHooks_TakeDamage(target, npc.index, npc.index, 200.0, DMG_CLUB, -1, _, vecHit);
-									
-									Custom_Knockback(npc.index, target, 750.0);
+									Custom_Knockback(npc.index, target, 500.0);
+									Elemental_AddNervousDamage(target, npc.index, 100);
 									
 									// Hit particle
 									
@@ -393,6 +422,16 @@ public void DwellerCombineGiant_ClotThink(int iNPC)
 					{
 						npc.m_flAttackHappenswillhappen = false;
 						npc.m_flNextMeleeAttack = GetGameTime(npc.index) + 2.5;
+					}
+					if(npc.Anger)
+					{
+						if(!NpcStats_IsEnemySilenced(npc.index))
+						{
+							GetEntPropVector(npc.index, Prop_Send, "m_vecOrigin", vecTarget);
+							SeaFounder_SpawnAbyss(vecTarget);
+						}
+
+						npc.m_flNextMeleeAttack = gameTime + 1.0;
 					}
 				}
 			}
