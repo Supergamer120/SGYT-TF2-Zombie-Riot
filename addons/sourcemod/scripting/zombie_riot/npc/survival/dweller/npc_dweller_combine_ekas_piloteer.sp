@@ -296,9 +296,6 @@ public void Dweller_Ekas_Piloteer_ClotThink(int iNPC)
 
 			float pos[3]; GetEntPropVector(npc.index, Prop_Data, "m_vecAbsOrigin", pos);
 			float ang[3]; GetEntPropVector(npc.index, Prop_Data, "m_angRotation", ang);
-			
-			if(!NpcStats_IsEnemySilenced(npc.index))
-				SeaFounder_SpawnAbyss(pos);
 
 			if(MaxEnemiesAllowedSpawnNext(1) > (EnemyNpcAlive - EnemyNpcAliveStatic))
 			{
