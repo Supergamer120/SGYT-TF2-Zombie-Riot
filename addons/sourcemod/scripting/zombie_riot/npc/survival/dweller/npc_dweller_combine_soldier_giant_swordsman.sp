@@ -231,13 +231,13 @@ public void DwellerCombineGiant_ClotThink(int iNPC)
 		int maxhealth = ReturnEntityMaxHealth(npc.index);
 		int health = GetEntProp(npc.index, Prop_Data, "m_iHealth");
 		
-		if(health < (maxhealth * 0.75))
+		if(health < (maxhealth * 0.75) && health > (maxhealth * 0.5))
 		{
 			npc.m_flMeleeArmor = 0.8;
 			npc.m_flRangedArmor = 0.8;
 		}
 		
-		if(health < (maxhealth * 0.5))
+		if(health < (maxhealth * 0.5) && health > (maxhealth * 0.25))
 		{
 			npc.m_flMeleeArmor = 0.85;
 			npc.m_flRangedArmor = 0.85;
