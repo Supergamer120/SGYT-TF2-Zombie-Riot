@@ -74,6 +74,11 @@ methodmap DwellerDefender < CClotBody
 		EmitSoundToAll(g_MeleeHitSounds[GetRandomInt(0, sizeof(g_MeleeHitSounds) - 1)], this.index, SNDCHAN_AUTO, NORMAL_ZOMBIE_SOUNDLEVEL, _, NORMAL_ZOMBIE_VOLUME);	
 	}
 	
+	property int m_iResistanceType {
+		public get()			{ return i_OverlordComboAttack[this.index]; }
+		public set(int value)	{ i_OverlordComboAttack[this.index] = value; }
+	}
+	
 	public DwellerDefender(float vecPos[3], float vecAng[3], int ally, const char[] data)
 	{
 		DwellerDefender npc = view_as<DwellerDefender>(CClotBody(vecPos, vecAng, COMBINE_CUSTOM_MODEL, "1.15", "100000", ally, false));
@@ -97,15 +102,23 @@ methodmap DwellerDefender < CClotBody
 		npc.m_flGetClosestTargetTime = 0.0;
 		npc.m_flNextMeleeAttack = 0.0;
 		npc.m_flAttackHappens = 0.0;
-		npc.m_iOverlordComboAttack = 0;
-		
 
 		npc.m_iWearable1 = npc.EquipItem("weapon_targe", "models/workshop/weapons/c_models/c_persian_shield/c_persian_shield_all.mdl");
 		SetVariantString("1.0");
 		AcceptEntityInput(npc.m_iWearable1, "SetModelScale");
 		
+		npc.m_iResistanceType = (Waves_GetRoundScale() % 3);
 		
-		switch(Waves_GetRoundScale() % 3)
+		// override if there is data.
+		if(!StrContains(data, "resistance"))
+		{
+			char buffers[3][64];
+			ExplodeString(data, ";", buffers, sizeof(buffers), sizeof(buffers[]));
+			ReplaceString(buffers[0], 64, "resistance", "");
+			npc.m_iResistanceType = StringToInt(buffers[0]);
+		}
+		
+		switch(npc.m_iResistanceType)
 		{
 			case 0:
 			{
@@ -118,6 +131,11 @@ methodmap DwellerDefender < CClotBody
 			case 2:
 			{
 				SetEntityRenderColor(npc.m_iWearable1, 255, 0, 255, 255);
+			}
+			default:
+			{
+				npc.m_iResistanceType = 0;
+				SetEntityRenderColor(npc.m_iWearable1, 255, 255, 0, 255);
 			}
 		}
 
@@ -258,7 +276,7 @@ void DwellerDefender_OnTakeDamage(int victim, int &attacker, int &inflictor, flo
 			magic = true;
 		}
 
-		switch(Waves_GetRoundScale() % 3)
+		switch(npc.m_iResistanceType)
 		{
 			case 0:
 			{
