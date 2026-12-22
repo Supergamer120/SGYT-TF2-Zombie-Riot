@@ -278,7 +278,7 @@ void DwellerDefender_OnTakeDamage(int victim, int &attacker, int &inflictor, flo
 
 		switch(npc.m_iResistanceType)
 		{
-			case 0:
+			case 0: //physical  
 			{
 				if(!pierce)
 				{
@@ -289,7 +289,7 @@ void DwellerDefender_OnTakeDamage(int victim, int &attacker, int &inflictor, flo
 					damagePosition[2] -= 30.0;
 				}
 			}
-			case 1:
+			case 1: //kaboom
 			{
 				if(hot)
 				{
@@ -300,7 +300,7 @@ void DwellerDefender_OnTakeDamage(int victim, int &attacker, int &inflictor, flo
 					damagePosition[2] -= 30.0;
 				}
 			}
-			case 2:
+			case 2: //magic
 			{
 				if(magic)
 				{
