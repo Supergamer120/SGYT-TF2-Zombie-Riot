@@ -8417,7 +8417,7 @@
 	}
 	"Chaos Brawler Desc"
 	{
-		"en"	"A medieval brawler, now afflicted by chaos.\n-Attacks inflict chaos elemental damage."
+		"en"	"A medieval brawler, now afflicted by chaos.\n-Attacks inflict chaos elemental damage.\n-Every hit gives a permament buff in chaos affliction."
 		"ko" 	"혼돈에 침식당한 중세 싸움꾼입니다.\n-적중 시 혼돈 원소 피해 부여"
 	}
 }
