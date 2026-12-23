@@ -918,6 +918,8 @@ void NPC_ConfigSetup()
 	ZMainHeadcrab_OnMapStart_NPC();
 
 	// Survival
+	RavenholmGrigori_OnMapStart_NPC();
+	OriginalInfected_OnMapStart_NPC();
 	DwellerDDT_OnMapStart_NPC();
 	DwellerCombineMage_OnMapStart_NPC();
 	Dweller_Ekas_Piloteer_OnMapStart_NPC();
@@ -2378,6 +2380,8 @@ Action NpcSpecificOnTakeDamage(int victim, int &attacker, int &inflictor, float 
 #include "npc/mutations/randomboss/npc_boss_battle_only.sp"
 
 
+#include "npc/survival/void/npc_enemy_grigori.sp"
+#include "npc/survival/void/npc_original_infected.sp"
 #include "npc/survival/dweller/npc_dweller_combine_soldier_swordsman_ddt.sp"
 #include "npc/survival/dweller/npc_dweller_combine_soldier_mage.sp"
 #include "npc/survival/dweller/npc_dweller_combine_ekas_piloteer.sp"
