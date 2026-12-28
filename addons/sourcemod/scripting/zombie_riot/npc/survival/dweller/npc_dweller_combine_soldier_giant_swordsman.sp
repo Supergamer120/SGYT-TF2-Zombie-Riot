@@ -404,7 +404,7 @@ public void DwellerCombineGiant_ClotThink(int iNPC)
 								if(target > 0) 
 								{
 									
-									Custom_Knockback(npc.index, target, 500.0);
+									Custom_Knockback(npc.index, npc.m_iTarget, 500.0);
 									Elemental_AddNervousDamage(target, npc.index, 100);
 									
 									// Hit particle
@@ -431,7 +431,7 @@ public void DwellerCombineGiant_ClotThink(int iNPC)
 							SeaFounder_SpawnAbyss(vecTarget);
 						}
 
-						npc.m_flNextMeleeAttack = gameTime + 1.0;
+						npc.m_flNextMeleeAttack = GetGameTime(npc.index) + 1.0;
 					}
 				}
 			}
