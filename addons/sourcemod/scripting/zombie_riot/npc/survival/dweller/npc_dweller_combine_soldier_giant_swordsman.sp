@@ -365,7 +365,12 @@ public void DwellerCombineGiant_ClotThink(int iNPC)
 					npc.DispatchParticleEffect(npc.index, "mvm_soldier_shockwave", NULL_VECTOR, NULL_VECTOR, NULL_VECTOR, npc.FindAttachment("anim_attachment_LH"), PATTACH_POINT_FOLLOW, true);
 					
 					FireBullet(npc.index, npc.index, WorldSpaceVec, vecDir, 25.0, 150.0, DMG_CLUB, "bullet_tracer02_blue");
-					Custom_Knockback(npc.index, target, -150.0, true);
+					Custom_Knockback(npc.index, npc.m_iTarget, -500.0, true);
+					if(IsValidClient(npc.m_iTarget))
+					{
+						TF2_AddCondition(npc.m_iTarget, TFCond_LostFooting, 0.5);
+						TF2_AddCondition(npc.m_iTarget, TFCond_AirCurrent, 0.5);
+					}
 				}
 			}
 			
@@ -404,8 +409,8 @@ public void DwellerCombineGiant_ClotThink(int iNPC)
 								if(target > 0) 
 								{
 									
-									Custom_Knockback(npc.index, npc.m_iTarget, 500.0);
-									Elemental_AddNervousDamage(target, npc.index, 100);
+									Custom_Knockback(npc.index, npc.m_iTarget, 750.0);
+									Elemental_AddNervousDamage(target, npc.index, 250);
 									
 									// Hit particle
 									
