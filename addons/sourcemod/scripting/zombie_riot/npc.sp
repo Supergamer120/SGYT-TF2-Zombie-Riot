@@ -2380,8 +2380,8 @@ Action NpcSpecificOnTakeDamage(int victim, int &attacker, int &inflictor, float 
 #include "npc/mutations/randomboss/npc_boss_battle_only.sp"
 
 
-#include "npc/survival/void/npc_enemy_grigori.sp"
-#include "npc/survival/void/npc_original_infected.sp"
+#include "npc/survival/zombie/npc_enemy_grigori.sp"
+#include "npc/survival/zombie/npc_original_infected.sp"
 #include "npc/survival/dweller/npc_dweller_combine_soldier_swordsman_ddt.sp"
 #include "npc/survival/dweller/npc_dweller_combine_soldier_mage.sp"
 #include "npc/survival/dweller/npc_dweller_combine_ekas_piloteer.sp"
