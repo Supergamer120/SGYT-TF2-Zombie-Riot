@@ -78,9 +78,10 @@ static void ClotPrecache()
 	PrecacheModel(SECURITY_MODEL);
 	PrecacheModel(SECURITY_FAKE_MODEL);
 	PrecacheModel("models/workshop/player/items/heavy/robo_heavy_chief/robo_heavy_chief.mdl");
-	PrecacheModel("models/workshop/player/items/heavy/spr18_tsar_platinum/spr18_tsar_platinum.mdl");
-	PrecacheModel("models/workshop/player/items/heavy/spr18_starboard_crusader/spr18_starboard_crusader.mdl");
-	PrecacheModel("models/workshop/player/items/heavy/sum23_hog_heels/sum23_hog_heels.mdl");
+	PrecacheModel("models/workshop/player/items/heavy/sbox2014_war_helmet/sbox2014_war_helmet.mdl");
+	PrecacheModel("models/player/items/soldier/hwn_soldier_misc1.mdl");
+	PrecacheModel("models/player/items/heavy/big_jaw.mdl");
+	PrecacheModel("models/workshop/player/items/demo/sf14_deadking_pauldrons/sf14_deadking_pauldrons.mdl");
 	PrecacheSound("weapons/cow_mangler_explode.wav");
 	PrecacheSound("weapons/physcannon/energy_bounce1.wav");
 	PrecacheSound("weapons/physcannon/energy_bounce2.wav");
